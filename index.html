@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Paws Adoption | Find Your Best Friend</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for entrance animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary: #FF8A5B;
+            --secondary: #A8E6CF;
+            --accent: #FFD3B6;
+            --bg-warm: #FFF9F5;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-warm: #1A1A1A;
+            --text-dark: #F5F5F5;
+            --text-light: #B2BEC3;
+            --white: #2D2D2D;
+            --glass: rgba(26, 26, 26, 0.8);
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-warm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .paw-animation {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        /* Sticky Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            background: none;
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            background: var(--secondary);
+            color: #2d3436;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 138, 91, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 138, 91, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--text-dark);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+        }
+
+        /* Pets Grid */
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pet-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pet-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .pet-info {
+            padding: 1.5rem;
+        }
+
+        .pet-tag {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .pet-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .pet-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .pet-desc {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-adopt {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-warm);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-adopt:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Process Section */
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-icon {
+            transform: rotateY(360deg);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Adoption Form */
+        .adoption-form-container {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .adoption-form-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplified for demo mobile */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            outline: none;
+            transition: var(--transition);
+            background: var(--bg-warm);
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--primary);
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            background: var(--bg-warm);
+            transition: var(--transition);
+        }
+
+        .upload-zone:hover {
+            background: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--white);
+            padding: 80px 8% 40px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-warm);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Floating Animation */
+        .float {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Dark Mode Toggle Visual */
+        .toggle-icon {
+            display: inline-block;
+            transition: transform 0.5s ease;
+        }
+
+        .rotate-toggle {
+            transform: rotate(360deg);
+        }
+
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <i class="fas fa-paw paw-animation"></i>
+            <h2 style="margin-top: 20px; color: var(--primary);">Happy Paws</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-paw fa-2x"></i>
+            <span class="logo-text">Happy Paws</span>
+        </a>
+        
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#pets">Pets</a>
+            <a href="#process">Adoption</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <span style="font-size: 0.8rem; font-weight: 600;" class="d-none-mobile">contact@happypaws.org</span>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon toggle-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <div class="badge-container">
+                <span class="badge">Adopt, Don’t Shop</span>
+                <span class="badge">100+ Pets Waiting</span>
+            </div>
+            <h1 id="typewriter-title">Find Your New Best Friend</h1>
+            <p>Give a loving home to animals in need. Our fluffy residents are looking for a family to share their unconditional love with. Start your journey today!</p>
+            <div class="btn-group">
+                <a href="#pets" class="btn btn-primary">Adopt Now</a>
+                <a href="#process" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section id="pets">
+        <div class="section-title">
+            <h2 class="animate__animated animate__fadeIn">Our Lovely Pets</h2>
+            <p>Meet the cute souls waiting for a warm hug and a forever home</p>
+        </div>
+
+        <div class="pets-grid">
+            <!-- Pet 1 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bella" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Dog</span>
+                    <h3 class="pet-name">Bella</h3>
+                    <p class="pet-meta">2 Years Old • Golden Retriever</p>
+                    <p class="pet-desc">A playful soul who loves fetch and long walks in the park. Very friendly with kids.</p>
+                    <button class="btn-adopt" onclick="openForm('Bella')">Adopt Me</button>
+                </div>
+            </div>
+
+            <!-- Pet 2 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Luna" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Cat</span>
+                    <h3 class="pet-name">Luna</h3>
+                    <p class="pet-meta">1 Year Old • Calico</p>
+                    <p class="pet-desc">Calm and affectionate. She loves finding a sunny spot for a long afternoon nap.</p>
+                    <button class="btn-adopt" onclick="openForm('Luna')">Adopt Me</button>
+                </div>
+            </div>
+
+            <!-- Pet 3 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Max" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Dog</span>
+                    <h3 class="pet-name">Max</h3>
+                    <p class="pet-meta">3 Years Old • Beagle</p>
+                    <p class="pet-desc">Energetic and curious. Max is the perfect companion for active mountain hikers.</p>
+                    <button class="btn-adopt" onclick="openForm('Max')">Adopt Me</button>
+                </div>
+            </div>
+
+            <!-- Pet 4 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Milo" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Cat</span>
+                    <h3 class="pet-name">Milo</h3>
+                    <p class="pet-meta">4 Years Old • Tabby</p>
+                    <p class="pet-desc">A wise gentleman who enjoys head scratches and watching birds from the window.</p>
+                    <button class="btn-adopt" onclick="openForm('Milo')">Adopt Me</button>
+                </div>
+            </div>
+
+            <!-- Pet 5 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Rocky" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Dog</span>
+                    <h3 class="pet-name">Rocky</h3>
+                    <p class="pet-meta">5 Years Old • German Shepherd</p>
+                    <p class="pet-desc">Loyal, protective, and very well-trained. He's looking for a dedicated owner.</p>
+                    <button class="btn-adopt" onclick="openForm('Rocky')">Adopt Me</button>
+                </div>
+            </div>
+
+            <!-- Pet 6 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Daisy" class="pet-image">
+                <div class="pet-info">
+                    <span class="pet-tag">Cat</span>
+                    <h3 class="pet-name">Daisy</h3>
+                    <p class="pet-meta">6 Months Old • Kitten</p>
+                    <p class="pet-desc">A tiny ball of fur and energy. She needs a patient home to grow up in.</p>
+                    <button class="btn-adopt" onclick="openForm('Daisy')">Adopt Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adoption Process Section -->
+    <section id="process" style="background: rgba(168, 230, 207, 0.1);">
+        <div class="section-title">
+            <h2>How Adoption Works</h2>
+            <p>Simple steps to welcome your new family member</p>
+        </div>
+
+        <div class="process-container">
+            <div class="process-step animate__animated animate__fadeInLeft">
+                <div class="step-icon"><i class="fas fa-search"></i></div>
+                <h3>Choose a Pet</h3>
+                <p>Browse through our lovely pets and find the one that touches your heart.</p>
+            </div>
+            <div class="process-step animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+                <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                <h3>Fill Application</h3>
+                <p>Complete our online form to let us know about your lifestyle and home.</p>
+            </div>
+            <div class="process-step animate__animated animate__fadeInLeft" style="animation-delay: 0.4s;">
+                <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Meet the Pet</h3>
+                <p>Schedule a visit to spend time with the pet and see if you're a perfect match.</p>
+            </div>
+            <div class="process-step animate__animated animate__fadeInLeft" style="animation-delay: 0.6s;">
+                <div class="step-icon"><i class="fas fa-home"></i></div>
+                <h3>Take Them Home</h3>
+                <p>Sign the paperwork, grab your new best friend, and start your journey!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Form Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Start Your Adoption</h2>
+            <p>We'll get back to you within 24 hours to schedule a meeting</p>
+        </div>
+
+        <div class="adoption-form-container">
+            <div class="form-left">
+                <h3 style="margin-bottom: 20px;">Adoption Inquiry</h3>
+                <form id="adoptionForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Pet</label>
+                        <select id="petSelect">
+                            <option value="">Choose a pet...</option>
+                            <option value="bella">Bella (Dog)</option>
+                            <option value="luna">Luna (Cat)</option>
+                            <option value="max">Max (Dog)</option>
+                            <option value="milo">Milo (Cat)</option>
+                            <option value="rocky">Rocky (Dog)</option>
+                            <option value="daisy">Daisy (Cat)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Why do you want to adopt?</label>
+                        <textarea rows="4" placeholder="Tell us about your experience with pets..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="form-right">
+                <h3 style="margin-bottom: 20px;">Required Documents</h3>
+                <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-light);">Please upload a copy of your ID or proof of residence.</p>
+                <div class="upload-zone" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt fa-3x" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <p>Drag & Drop ID File Here</p>
+                    <span style="font-size: 0.7rem; opacity: 0.6;">PDF, JPG, or PNG (Max 5MB)</span>
+                </div>
+                <button type="submit" form="adoptionForm" class="btn btn-primary" style="width: 100%; margin-top: 30px;">
+                    Submit Application <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                </button>
+                <div style="margin-top: 30px; text-align: center;">
+                    <i class="fas fa-phone-alt" style="color: var(--primary);"></i> 
+                    <span style="margin-left: 10px; font-weight: 600;">+1 (555) 123-4567</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <a href="#" class="logo footer-logo">
+                    <i class="fas fa-paw fa-2x"></i>
+                    <span class="logo-text">Happy Paws</span>
+                </a>
+                <p style="color: var(--text-light); line-height: 1.6;">Making the world better, one adoption at a time. We are a non-profit organization dedicated to rescuing and rehoming pets in need.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#pets">Our Pets</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Donate</a></li>
+                    <li><a href="#">Volunteer</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;">Get cute pet updates in your inbox!</p>
+                <div style="display: flex; gap: 5px;">
+                    <input type="text" placeholder="Email" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; outline: none; flex: 1;">
+                    <button class="btn-primary" style="padding: 8px 15px; border-radius: 8px; border: none; cursor: pointer;"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Happy Paws Adoption - All Rights Reserved. Built with <i class="fas fa-heart" style="color: #ff4757;"></i> for animals.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // 2. Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+                icon.classList.add('rotate-toggle');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.replace('fa-sun', 'fa-moon');
+                icon.classList.remove('rotate-toggle');
+            }
+        });
+
+        // 3. Scroll Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0.5rem 5%';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.padding = '1rem 5%';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // 4. Open Form with Pre-selected Pet
+        function openForm(petName) {
+            const select = document.getElementById('petSelect');
+            const contactSection = document.getElementById('contact');
+            
+            // Map name to value
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].text.toLowerCase().includes(petName.toLowerCase())) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. Drag and Drop Zone Interaction
+        const dropZone = document.getElementById('drop-zone');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            }, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.style.background = 'var(--accent)';
+                dropZone.style.borderColor = 'var(--primary)';
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.style.background = 'var(--bg-warm)';
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if(files.length > 0) {
+                dropZone.innerHTML = `<i class="fas fa-check-circle fa-3x" style="color: var(--secondary);"></i><p>${files[0].name} uploaded!</p>`;
+            }
+        });
+
+        // 6. Form Submission Animation
+        document.getElementById('adoptionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.parentElement.parentElement.querySelector('.btn-primary');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Application Sent!';
+                btn.style.background = '#A8E6CF';
+                btn.style.color = '#2D3436';
+                alert('Thank you for your interest! We will contact you soon to meet your new friend.');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
